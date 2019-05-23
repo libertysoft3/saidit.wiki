@@ -1,8 +1,4 @@
-We've always strived to be as open and transparent with our users as possible,
-and making saidit open source is part of that. When we say "open-source" we mean
-specifically that the code behind saidit is available to the public for
-download, and we're inviting the public to submit code to help improve the
-site.
+The code behind saidit is available to the public for download, and we're inviting the public to submit code to help improve the site.
 
 ## Learn saidit/reddit open source
 - **API**
