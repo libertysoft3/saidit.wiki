@@ -1,11 +1,11 @@
 The reddit install script is a bash script designed for use on Ubuntu Linux. It is supported on Ubuntu 14.04 (Trusty Tahr). The script will install the majority of the reddit stack from scratch. ***Don't run this on a production system or anything with valuable data. We recommend using a dedicated environment (such as a VM) with at least 4GB of RAM***
 
 ## Usage
-1. Get the [latest version of the install script](https://github.com/reddit/reddit/blob/master/install-reddit.sh).
+1. Get the [latest version of the install script](https://github.com/libertysoft3/saidit/blob/master/install-reddit.sh).
 2. Run the script. (It doesn't need to be invoked as root, but it'll ask for `sudo` as it runs)
 
 ```bash
-$ wget https://raw.github.com/reddit/reddit/master/install-reddit.sh
+$ wget https://raw.github.com/libertysoft3/saidit/master/install-reddit.sh
 $ chmod +x install-reddit.sh
 $ sudo ./install-reddit.sh
 ```
