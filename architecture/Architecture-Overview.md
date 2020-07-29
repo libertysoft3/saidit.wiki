@@ -51,3 +51,7 @@ Many tasks take a large amount of time to execute and would be ill suited to hap
 # reddit.com
 
 TODO
+
+# see also
+
+* https://web.archive.org/web/20191121131055/https://qconsf.com/sf2017/system/files/presentation-slides/qconsf-20171113-reddits-architecture.pdf
