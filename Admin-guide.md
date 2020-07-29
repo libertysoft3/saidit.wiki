@@ -1,5 +1,3 @@
-## SaidIt Admin Guide
-
 ### Updating configuration
 
     $ cd ~/src/reddit/r2
