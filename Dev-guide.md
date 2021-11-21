@@ -115,17 +115,6 @@ Ubuntu 14 comes with curl 7.35.0. Upgrade it for improved SSL compatibility, par
     $ cd ..
     $ rm -rf curl-7.65.1*
 
-#### Upgrade python
-
-Ubuntu 14 LTS provides python 2.7.6 but it's upgradable to at least 2.7.16 which modernizes SSL support.
-
-WARNING: this currently breaks Cython dependencies in reddit PPAs/repos, so `install-reddit.sh` will fail with this upgrade in place. Don't upgrade until you have completed installation.
-
-    $ sudo add-apt-repository ppa:jonathonf/python-2.7
-    $ sudo apt-get update
-    $ sudo apt-get install python2.7
-    $ python --version
-
 #### Rebuild reddit open source
 
     $ sudo apt-get install python-dev libxml2-dev libxslt1-dev zlib1g-dev
