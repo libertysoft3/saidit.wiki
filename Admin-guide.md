@@ -2,7 +2,7 @@
 
 Override or set any `example.ini` setting in `development.update`. (Changes to section `[live_config]` can be applied with `reddit-flush` rather than `reddit-restart`.)
 
-#### Standard edition
+#### Ubuntu 14 edition
 
     # ssh into your reddit server
     $ cd ~/src/reddit/r2
@@ -13,16 +13,19 @@ Override or set any `example.ini` setting in `development.update`. (Changes to s
 #### Docker edition
 
     # ssh into your docker host server
-    # find the name of your reddit named volume, it should be $USER_reddit_r2_data
+    # find the name of your reddit_r2_data named volume, if your username is dev, it should be dev_reddit_r2_data
     $ docker volume ls
     # inspect the volume to find the mountpoint
     $ docker volume inspect dev_reddit_r2_data
     # edit the configuration file at the mountpoint with sudo, e.g.:
     $ sudo nano /var/lib/docker/volumes/dev_reddit_r2_data/_data/development.update
-    # rebuild the ini files in the container
-    $ 
-    
-    
+    # find the name of the reddit app container, e.g. dev_reddit_1
+    $ docker ps | grep _reddit
+    # rebuild the configuration ini files in the container
+    $ docker exec dev_reddit_1 bash -c 'cd /home/reddit/src/reddit/r2 && make ini'
+    # restart reddit app
+    $ docker exec dev_reddit_1 bash -c 'pkill gunicorn_paster && pkill wrap-job'
+    $ docker exec dev_reddit_1 bash -c 'supervisorctl start gunicorn'
 
 ### Rebuilding CSS and static assets
 
