@@ -1,13 +1,30 @@
 ### Updating configuration
 
+Override or set any `example.ini` setting in `development.update`. (Changes to section `[live_config]` can be applied with `reddit-flush` rather than `reddit-restart`.)
+
+#### Standard edition
+
+    # ssh into your reddit server
     $ cd ~/src/reddit/r2
     $ nano development.update
     $ make ini
     $ sudo reddit-restart
 
-Override `example.ini` settings in `development.update`. Changes to section `[live_config]` can be applied with `reddit-flush` rather than `reddit-restart`.
+#### Docker edition
 
-### Updating/refreshing CSS and static assets
+    # ssh into your docker host server
+    # find the name of your reddit named volume, it should be $USER_reddit_r2_data
+    $ docker volume ls
+    # inspect the volume to find the mountpoint
+    $ docker volume inspect dev_reddit_r2_data
+    # edit the configuration file at the mountpoint with sudo, e.g.:
+    $ sudo nano /var/lib/docker/volumes/dev_reddit_r2_data/_data/development.update
+    # rebuild the ini files in the container
+    $ 
+    
+    
+
+### Rebuilding CSS and static assets
 
 For production environments where `uncompressedJS = false`
 
