@@ -29,10 +29,25 @@ Override or set any `example.ini` setting in `development.update`. (Changes to s
 
 ### Rebuilding CSS and static assets
 
-For production environments where `uncompressedJS = false`
+For production environments where `uncompressedJS = false`.
 
     $ cd ~/src/reddit/r2
     $ ./refresh-css.sh
+
+Or for the Docker edition: 
+
+    # find the name of the reddit app container, e.g. dev_reddit_1
+    $ docker ps | grep _reddit
+    # connect to a bash shell in your running container, e.g.:
+    $ docker exec -it dev_reddit_1 bash
+    # now inside of the container, run
+    $ cd ~/src/reddit/r2
+    $ sudo -u reddit make build/mangle-buildstamp
+    $ sudo -u reddit make clean_css
+    $ sudo -u reddit make css
+    # restart reddit app (from shell running inside container)
+    $ pkill gunicorn_paster && pkill wrap-job
+    $ supervisorctl start gunicorn
 
 ### Set the default subs
 
